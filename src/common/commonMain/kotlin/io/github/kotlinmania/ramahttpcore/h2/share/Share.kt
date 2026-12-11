@@ -17,7 +17,7 @@ import io.github.kotlinmania.ramahttpcore.h2.proto.streams.streams.sendData
 import io.github.kotlinmania.ramahttptypes.HeaderMap
 import io.github.kotlinmania.ramahttptypes.proto.h1.headers.original.OriginalHttp1Headers
 import io.github.kotlinmania.ramahttptypes.proto.h2.frame.Reason
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.mem.ReprKind
 import io.github.kotlinmania.rustlang.core.mem.StructLayout
 import io.github.kotlinmania.rustlang.core.mem.StructTypeLayout
@@ -221,7 +221,7 @@ public open class RecvStream(
 
     public open fun fmt(fmt: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> =
         run {
-            debugStructNew(fmt, "RecvStream").field("inner", this.inner).finish()
+            DebugStruct(fmt, "RecvStream").field("inner", this.inner).finish()
             Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
         }
 
@@ -402,7 +402,7 @@ public open class PingPong(
 
     public open fun fmt(fmt: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> =
         run {
-            debugStructNew(fmt, "PingPong").finish()
+            DebugStruct(fmt, "PingPong").finish()
             Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
         }
 

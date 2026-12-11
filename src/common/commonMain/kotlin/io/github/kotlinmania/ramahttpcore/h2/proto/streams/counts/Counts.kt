@@ -6,6 +6,7 @@ import io.github.kotlinmania.ramacore.telemetry.tracing.trace
 import io.github.kotlinmania.ramahttpcore.h2.proto.peer.Dyn
 import io.github.kotlinmania.ramahttpcore.h2.proto.streams.Config
 import io.github.kotlinmania.ramahttpcore.h2.proto.streams.store.Ptr
+import io.github.kotlinmania.rustlang.std.thread.functions.panicking
 
 public open class Counts(
     /**
@@ -267,7 +268,7 @@ public open class Counts(
     }
 
     public open fun drop() {
-        if (!Thread.panicking()) {
+        if (!panicking()) {
             check(!this.hasStreams())
         }
     }

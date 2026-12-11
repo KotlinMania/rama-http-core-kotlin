@@ -10,8 +10,8 @@ import io.github.kotlinmania.ramahttpcore.proto.h2.server.new
 import io.github.kotlinmania.ramahttpcore.service.HttpService
 import io.github.kotlinmania.ramautils.macros.generateSetAndWith
 import io.github.kotlinmania.rustlang.core.clone.clone
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.fmt.Error
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
 import io.github.kotlinmania.rustlang.core.fmt.fmt
 import io.github.kotlinmania.rustlang.core.pin.Pin
 import io.github.kotlinmania.rustlang.core.result.Result
@@ -113,7 +113,7 @@ public open class Builder(
 // ===== impl Connection =====
 public fun <I, S> Connection<I, S>.fmt(f: StringBuilder): Result<Unit, Error> where S : HttpService<IncomingBody> =
     run {
-        debugStructNew(f, "Connection").finish()
+        DebugStruct(f, "Connection").finish()
         Result.Ok<Unit, Error>(Unit)
     }
 

@@ -24,7 +24,7 @@ import io.github.kotlinmania.ramautils.macros.generateSetAndWith
 import io.github.kotlinmania.rustlang.alloc.alloc.Global
 import io.github.kotlinmania.rustlang.alloc.vec.Vec
 import io.github.kotlinmania.rustlang.core.clone.clone
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.marker.PhantomData
 import io.github.kotlinmania.rustlang.core.pin.Pin
 import io.github.kotlinmania.rustlang.core.result.Result
@@ -89,7 +89,7 @@ public open class SendRequest<B> internal constructor(
 
     public open fun fmt(f: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> =
         run {
-            debugStructNew(f, "SendRequest").finish()
+            DebugStruct(f, "SendRequest").finish()
             Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
         }
 
@@ -133,7 +133,7 @@ public open class Connection<T, B> internal constructor(
 
     public open fun fmt(f: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> =
         run {
-            debugStructNew(f, "Connection").finish()
+            DebugStruct(f, "Connection").finish()
             Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
         }
 

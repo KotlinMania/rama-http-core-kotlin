@@ -20,7 +20,7 @@ import io.github.kotlinmania.ramahttptypes.body.SizeHint
 import io.github.kotlinmania.ramahttptypes.body.StreamingBody
 import io.github.kotlinmania.ramahttptypes.proto.h2.frame.Reason
 import io.github.kotlinmania.rustlang.core.clone.clone
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugTupleNew
+import io.github.kotlinmania.rustlang.core.fmt.DebugTuple
 import io.github.kotlinmania.rustlang.core.pin.Pin
 import io.github.kotlinmania.rustlang.core.result.Result
 import io.github.kotlinmania.rustlang.core.slice.len
@@ -166,7 +166,7 @@ public open class Incoming(
         open class Empty {
             override fun toString(): String = "Empty()"
         }
-        val builder = debugTupleNew(f, "Body")
+        val builder = DebugTuple(f, "Body")
         when (this.kind) {
             Kind.Empty -> builder.field(Empty())
             else -> builder.field(Streaming())
@@ -358,7 +358,7 @@ public open class Sender internal constructor(
         open class Closed {
             override fun toString(): String = "Closed()"
         }
-        val builder = debugTupleNew(f, "Sender")
+        val builder = DebugTuple(f, "Sender")
         when (this.wantRx.peek()) {
             CLOSED -> builder.field(Closed())
             else -> builder.field(Open())

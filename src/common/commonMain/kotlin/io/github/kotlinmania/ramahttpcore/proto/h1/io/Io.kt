@@ -25,8 +25,8 @@ import io.github.kotlinmania.rustlang.alloc.vec.withCapacity
 import io.github.kotlinmania.rustlang.core.clone.clone
 import io.github.kotlinmania.rustlang.core.cmp.Ordering
 import io.github.kotlinmania.rustlang.core.cmp.max
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.fmt.Error
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
 import io.github.kotlinmania.rustlang.core.fmt.fmt
 import io.github.kotlinmania.rustlang.core.io.error.ErrorKind
 import io.github.kotlinmania.rustlang.core.io.ioslice.IoSlice
@@ -100,7 +100,7 @@ public open class Buffered<T, B>(
 
 public fun <T, B> Buffered<T, B>.fmt(f: StringBuilder): Result<Unit, Error> where B : Buf =
     run {
-        debugStructNew(f, "Buffered")
+        DebugStruct(f, "Buffered")
             .field("read_buf", this.readBuf)
             .field("write_buf", this.writeBuf)
             .finish()
@@ -467,7 +467,7 @@ public fun Cursor<Vec<UByte, Global>>.reset() {
 
 public fun Cursor<List<UByte>>.fmt(f: StringBuilder): Result<Unit, Error> =
     run {
-        debugStructNew(f, "Cursor")
+        DebugStruct(f, "Cursor")
             .field("pos", this.pos)
             .field("len", this.bytes.len())
             .finish()
@@ -563,7 +563,7 @@ public fun <B> WriteBuf<B>.headersMut(): Cursor<Vec<UByte, Global>> where B : Bu
 
 public fun <B : Buf> WriteBuf<B>.fmt(f: StringBuilder): Result<Unit, Error> =
     run {
-        debugStructNew(f, "WriteBuf")
+        DebugStruct(f, "WriteBuf")
             .field("remaining", this.remaining())
             .field("strategy", this.strategy)
             .finish()

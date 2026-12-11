@@ -32,7 +32,7 @@ import io.github.kotlinmania.ramahttpcore.h2.proto.streams.streams.sendData
 import io.github.kotlinmania.ramahttptypes.proto.h2.frame.Reason
 import io.github.kotlinmania.rustlang.core.cmp.Ordering
 import io.github.kotlinmania.rustlang.core.cmp.min
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.fmt.fmt
 import io.github.kotlinmania.rustlang.core.io.ioslice.IoSlice
 import io.github.kotlinmania.rustlang.core.mem.kmCompareValues
@@ -890,7 +890,7 @@ public fun <B> Prioritized<B>.advance(cnt: Int) where B : Buf {
 
 public fun <B : Buf> Prioritized<B>.fmt(fmt: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> =
     run {
-        debugStructNew(fmt, "Prioritized")
+        DebugStruct(fmt, "Prioritized")
             .field("remaining", this.inner.getRef().remaining())
             .field("end_of_stream", this.endOfStream)
             .field("stream", this.stream)

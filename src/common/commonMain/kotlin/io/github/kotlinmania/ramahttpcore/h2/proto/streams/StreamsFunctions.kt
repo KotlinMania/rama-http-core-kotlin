@@ -1,6 +1,6 @@
 package io.github.kotlinmania.ramahttpcore.h2.proto.streams
 
-import io.github.kotlinmania.rustlang.core.fmt.builders.DebugStruct
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 
 public fun DebugStruct.h2FieldIf(name: String, value: Boolean): DebugStruct =
     if (value) {

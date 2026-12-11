@@ -6,8 +6,8 @@ import io.github.kotlinmania.ramacore.telemetry.tracing
 import io.github.kotlinmania.ramacore.telemetry.tracing.trace
 import io.github.kotlinmania.ramahttpcore.h2.proto.streams.stream.Stream
 import io.github.kotlinmania.rustlang.core.convert.Infallible
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.fmt.Error
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
 import io.github.kotlinmania.rustlang.core.fmt.fmt
 import io.github.kotlinmania.rustlang.core.marker.PhantomData
 import io.github.kotlinmania.rustlang.core.mem.FieldSpec
@@ -267,7 +267,7 @@ public open class Queue<N>(
 ) {
     public open fun fmt(f: StringBuilder): Result<Unit, Error> =
         run {
-            debugStructNew(f, "Queue").field("indices", this.indices).finish()
+            DebugStruct(f, "Queue").field("indices", this.indices).finish()
             Result.Ok<Unit, Error>(Unit)
         }
 

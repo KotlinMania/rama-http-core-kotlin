@@ -59,7 +59,7 @@ import io.github.kotlinmania.ramahttptypes.proto.h2.frame.StreamId
 import io.github.kotlinmania.ramahttptypes.proto.h2.frame.WindowUpdate
 import io.github.kotlinmania.rustlang.alloc.io.error.new
 import io.github.kotlinmania.rustlang.core.clone.clone
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.io.error.ErrorKind
 import io.github.kotlinmania.rustlang.core.marker.PhantomData
 import io.github.kotlinmania.rustlang.core.result.Result
@@ -580,7 +580,7 @@ public open class OpaqueStreamRef internal constructor(
         when (val matchVal = this.inner.tryLock()) {
             null -> {
                 run {
-                    debugStructNew(fmt, "OpaqueStreamRef").field("inner", "<Locked>").finish()
+                    DebugStruct(fmt, "OpaqueStreamRef").field("inner", "<Locked>").finish()
                     Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
                 }
             }
@@ -588,7 +588,7 @@ public open class OpaqueStreamRef internal constructor(
                 val me = matchVal
                 val stream = me.store[this.key]
                 run {
-                    debugStructNew(fmt, "OpaqueStreamRef")
+                    DebugStruct(fmt, "OpaqueStreamRef")
                         .field("stream_id", stream.id)
                         .field("ref_count", stream.refCount)
                         .finish()

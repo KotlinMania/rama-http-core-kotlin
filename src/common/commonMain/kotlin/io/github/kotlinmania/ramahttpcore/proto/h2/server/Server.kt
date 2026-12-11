@@ -96,7 +96,7 @@ public open class Config(
     override fun toString(): String = "Config(adaptiveWindow=$adaptiveWindow, initialConnWindowSize=$initialConnWindowSize, initialStreamWindowSize=$initialStreamWindowSize, maxFrameSize=$maxFrameSize, enableConnectProtocol=$enableConnectProtocol, maxConcurrentStreams=$maxConcurrentStreams, maxPendingAcceptResetStreams=$maxPendingAcceptResetStreams, maxLocalErrorResetStreams=$maxLocalErrorResetStreams, keepAliveInterval=$keepAliveInterval, keepAliveTimeout=$keepAliveTimeout, maxSendBufferSize=$maxSendBufferSize, maxHeaderListSize=$maxHeaderListSize, dateHeader=$dateHeader)"
 
     public companion object {
-        public fun default(): Config = Config(adaptiveWindow = false, initialConnWindowSize = DEFAULT_CONN_WINDOW, initialStreamWindowSize = DEFAULT_STREAM_WINDOW, maxFrameSize = DEFAULT_MAX_FRAME_SIZE, enableConnectProtocol = false, maxConcurrentStreams = 200, maxPendingAcceptResetStreams = null, maxLocalErrorResetStreams = DEFAULT_MAX_LOCAL_ERROR_RESET_STREAMS, keepAliveInterval = null, keepAliveTimeout = Duration.fromSecs(20uL), maxSendBufferSize = DEFAULT_MAX_SEND_BUF_SIZE, maxHeaderListSize = DEFAULT_SETTINGS_MAX_HEADER_LIST_SIZE, dateHeader = true)
+        public fun default(): Config = Config(adaptiveWindow = false, initialConnWindowSize = DEFAULT_CONN_WINDOW, initialStreamWindowSize = DEFAULT_STREAM_WINDOW, maxFrameSize = DEFAULT_MAX_FRAME_SIZE, enableConnectProtocol = false, maxConcurrentStreams = 200u, maxPendingAcceptResetStreams = null, maxLocalErrorResetStreams = DEFAULT_MAX_LOCAL_ERROR_RESET_STREAMS, keepAliveInterval = null, keepAliveTimeout = Duration.fromSecs(20uL), maxSendBufferSize = DEFAULT_MAX_SEND_BUF_SIZE, maxHeaderListSize = DEFAULT_SETTINGS_MAX_HEADER_LIST_SIZE, dateHeader = true)
     }
 }
 

@@ -8,6 +8,7 @@ import io.github.kotlinmania.ramahttp.StreamingBody
 import io.github.kotlinmania.ramahttpcore.client.conn.http1.SendRequest
 import io.github.kotlinmania.ramahttpcore.client.conn.http1.handshake
 import io.github.kotlinmania.ramahttpcore.client.conn.http1.sendRequest
+import io.github.kotlinmania.ramahttpcore.error.Error
 import io.github.kotlinmania.ramahttpcore.service.RamaHttpService
 import io.github.kotlinmania.ramahttptypes.Body
 import io.github.kotlinmania.ramahttptypes.Request
@@ -15,7 +16,6 @@ import io.github.kotlinmania.ramahttptypes.Response
 import io.github.kotlinmania.ramahttptypes.body.util.BodyExt
 import io.github.kotlinmania.ramahttptypes.body.util.Empty
 import io.github.kotlinmania.rustlang.core.convert.Infallible
-import io.github.kotlinmania.rustlang.core.io.error.Error
 import io.github.kotlinmania.rustlang.core.io.error.ErrorKind
 import io.github.kotlinmania.rustlang.core.net.socketaddr.SocketAddr
 import io.github.kotlinmania.rustlang.core.result.Result
@@ -155,7 +155,7 @@ public class AutoInlineTests {
         pin(connection)
         connection.asMut().gracefulShutdown()
         val connectionError = Timeout(Duration.fromMillis(200uL), connection).expect("Connection should have finished in a timely manner after graceful shutdown.").expectErr("Connection should have been interrupted.")
-        val connectionError1 = connectionError.downcastRef<Error>().expect("The error should have been `std::io::Error`.")
+        val connectionError1 = connectionError.downcastRef<io.github.kotlinmania.rustlang.core.io.error.Error>().expect("The error should have been `std::io::Error`.")
         check(connectionError1.kind() == ErrorKind.Interrupted)
     }
 }
