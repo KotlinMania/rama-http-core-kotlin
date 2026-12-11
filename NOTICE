@@ -1,0 +1,6 @@
+rama-http-core-kotlin
+
+This Kotlin Multiplatform port takes the upstream Rust crate files from:
+  https://github.com/plabayo/rama
+
+Upstream files mirrored here:

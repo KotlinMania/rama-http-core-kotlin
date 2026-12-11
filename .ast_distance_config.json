@@ -1,0 +1,23 @@
+{
+  "type": "port",
+  "name": "rama-http-core-kotlin",
+  "source": {
+    "path": "tmp/rama-http-core-0.3.0-alpha.4/src",
+    "lang": "rust"
+  },
+  "target": {
+    "path": "src/common/commonMain/kotlin/io/github/kotlinmania/ramahttpcore",
+    "lang": "kotlin"
+  },
+  "checks": {
+    "deep": true,
+    "missing": true,
+    "todos": true,
+    "lint": true
+  },
+  "reexport_modules": [
+    "lib",
+    "lib.rs",
+    "rama-http-core/src/lib.rs"
+  ]
+}

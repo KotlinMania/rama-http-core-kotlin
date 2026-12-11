@@ -1,0 +1,19 @@
+{
+  "name": "karma-webpack",
+  "version": "5.0.1-kotlinmania.1",
+  "description": "Use webpack with karma",
+  "license": "MIT",
+  "repository": "webpack-contrib/karma-webpack",
+  "main": "lib",
+  "engines": {
+    "node": ">= 18"
+  },
+  "peerDependencies": {
+    "webpack": "^5.0.0"
+  },
+  "dependencies": {
+    "glob": "^15.0.0",
+    "minimatch": "11.0.10",
+    "webpack-merge": "^6.0.1"
+  }
+}
