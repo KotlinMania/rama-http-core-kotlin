@@ -4,3 +4,5 @@ This Kotlin Multiplatform port takes the upstream Rust crate files from:
   https://github.com/plabayo/rama
 
 Upstream files mirrored here:
+  LICENSE-APACHE - copied unchanged from the upstream rama repository's LICENSE-APACHE file; the crate archive ships none.
+  LICENSE-MIT - copied unchanged from the upstream rama repository's LICENSE-MIT file; the crate archive ships none.
