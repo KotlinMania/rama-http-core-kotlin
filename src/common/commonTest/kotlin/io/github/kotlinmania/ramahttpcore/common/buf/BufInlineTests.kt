@@ -7,8 +7,8 @@ import io.github.kotlinmania.rustlang.core.mem.NativeHandleTypeLayout
 import io.github.kotlinmania.rustlang.core.mem.PrimitiveLayouts
 import io.github.kotlinmania.rustlang.core.num.wrappingAdd
 import io.github.kotlinmania.rustlang.core.ptr.constptr.wrappingAdd
+import io.github.kotlinmania.rustlang.core.ptr.eq
 import io.github.kotlinmania.rustlang.core.slice.asPtr
-import io.github.kotlinmania.rustlang.std.Ptr
 
 internal fun helloWorldBuf(): BufList<Bytes> = BufList(bufs = Vec.from(listOf(Bytes.from("Hello"), Bytes.from(" "), Bytes.from("World")), NativeHandleTypeLayout<Bytes>()).into())
 
@@ -19,9 +19,9 @@ public class BufInlineTests {
         val oldPtr = bufs.chunk().asPtr()
         val start = bufs.copyToBytes(4)
         check(start == "Hell")
-        check(Ptr.eq(oldPtr, start.asPtr()))
+        check(eq(oldPtr, start.asPtr()))
         check(bufs.chunk() == "o".encodeToByteArray())
-        check(Ptr.eq(oldPtr.wrappingAdd(4, PrimitiveLayouts.U8), bufs.chunk().asPtr()))
+        check(eq(oldPtr.wrappingAdd(4, PrimitiveLayouts.U8), bufs.chunk().asPtr()))
         check(bufs.remaining() == 7)
     }
 
@@ -31,7 +31,7 @@ public class BufInlineTests {
         val oldPtr = bufs.chunk().asPtr()
         val start = bufs.copyToBytes(5)
         check(start == "Hello")
-        check(Ptr.eq(oldPtr, start.asPtr()))
+        check(eq(oldPtr, start.asPtr()))
         check(bufs.chunk() == " ".encodeToByteArray())
         check(bufs.remaining() == 6)
     }

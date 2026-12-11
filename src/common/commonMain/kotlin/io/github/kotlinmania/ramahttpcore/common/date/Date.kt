@@ -4,12 +4,12 @@
 package io.github.kotlinmania.ramahttpcore.common.date
 
 import io.github.kotlinmania.httpdate.HttpDate
+import io.github.kotlinmania.ramahttpcore.error.Error
 import io.github.kotlinmania.ramahttptypes.HeaderValue
 import io.github.kotlinmania.rustlang.alloc.alloc.Global
 import io.github.kotlinmania.rustlang.alloc.vec.Vec
 import io.github.kotlinmania.rustlang.core.cell.RefCell
 import io.github.kotlinmania.rustlang.core.clone.clone
-import io.github.kotlinmania.rustlang.core.fmt.Error
 import io.github.kotlinmania.rustlang.core.result.Result
 import io.github.kotlinmania.rustlang.core.time.Duration
 import io.github.kotlinmania.rustlang.std.time.SystemTime
@@ -77,11 +77,11 @@ public open class CachedDate(
         this.headerValue = HeaderValue.fromBytes(this.buffer()).expect("Date format should be valid HeaderValue")
     }
 
-    public open fun writeStr(s: String): Result<Unit, Error> {
+    public open fun writeStr(s: String): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> {
         val len = s.length
         run { val dstTmp0 = this.bytes; val srcTmp0 = (s.encodeToByteArray().map { it.toUByte() }); for (idxTmp0 in srcTmp0.indices) dstTmp0[(this.pos) + idxTmp0] = srcTmp0[idxTmp0] }
         this.pos += len
-        return Result.Ok<Unit, Error>(Unit)
+        return Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
     }
 
     public companion object {

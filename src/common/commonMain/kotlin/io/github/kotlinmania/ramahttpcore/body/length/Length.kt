@@ -2,8 +2,8 @@
 package io.github.kotlinmania.ramahttpcore.body.length
 
 import io.github.kotlinmania.ramahttpcore.error.Parse
+import io.github.kotlinmania.rustlang.core.fmt.DebugTuple
 import io.github.kotlinmania.rustlang.core.fmt.Error
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugTupleNew
 import io.github.kotlinmania.rustlang.core.mem.FieldSpec
 import io.github.kotlinmania.rustlang.core.mem.PrimitiveLayouts
 import io.github.kotlinmania.rustlang.core.mem.ReprKind
@@ -90,7 +90,7 @@ public open class DecodedLength(
             else -> {
                 val n = this.value
                 run {
-                    debugTupleNew(f, "DecodedLength").field(n).finish()
+                    DebugTuple(f, "DecodedLength").field(n).finish()
                     Result.Ok<Unit, Error>(Unit)
                 }
             }

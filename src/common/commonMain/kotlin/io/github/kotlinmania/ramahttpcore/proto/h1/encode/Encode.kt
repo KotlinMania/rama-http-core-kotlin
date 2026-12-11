@@ -9,6 +9,7 @@ import io.github.kotlinmania.ramacore.bytes.Buf
 import io.github.kotlinmania.ramacore.bytes.Bytes
 import io.github.kotlinmania.ramacore.bytes.buf.Chain
 import io.github.kotlinmania.ramacore.bytes.buf.Take
+import io.github.kotlinmania.ramahttpcore.h2.proto.error.Error
 import io.github.kotlinmania.ramahttpcore.proto.h1.io.WriteBuf
 import io.github.kotlinmania.ramahttpcore.proto.h1.io.buffer
 import io.github.kotlinmania.ramahttpcore.proto.h1.role.writeHeaders
@@ -34,8 +35,7 @@ import io.github.kotlinmania.rustlang.alloc.vec.Vec
 import io.github.kotlinmania.rustlang.alloc.vec.new
 import io.github.kotlinmania.rustlang.core.clone.clone
 import io.github.kotlinmania.rustlang.core.cmp.Ordering
-import io.github.kotlinmania.rustlang.core.error.Error
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.io.ioslice.IoSlice
 import io.github.kotlinmania.rustlang.core.io.write.Write
 import io.github.kotlinmania.rustlang.core.mem.FieldSpec
@@ -280,7 +280,7 @@ public open class EncodedBuf<B>(
 
 public open class NotEof(
     public var value: ULong,
-) : Error {
+) : io.github.kotlinmania.rustlang.core.error.Error {
     public var field0: ULong
         get() = value
         set(v) {
@@ -584,7 +584,7 @@ public open class ChunkSize(
 
     public open fun fmt(f: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> =
         run {
-            debugStructNew(f, "ChunkSize")
+            DebugStruct(f, "ChunkSize")
                 .field("bytes", ((this.bytes).sliceArray(0 until this.len.into())))
                 .field("pos", this.pos)
                 .finish()

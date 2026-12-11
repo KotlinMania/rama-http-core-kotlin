@@ -6,8 +6,8 @@ import io.github.kotlinmania.ramahttptypes.HeaderMap
 import io.github.kotlinmania.ramahttptypes.Request
 import io.github.kotlinmania.ramahttptypes.StatusCode
 import io.github.kotlinmania.ramahttptypes.Version
+import io.github.kotlinmania.rustlang.core.fmt.DebugTuple
 import io.github.kotlinmania.rustlang.core.fmt.Error
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugTupleNew
 import io.github.kotlinmania.rustlang.core.result.Result
 
 public open class OnInformational(
@@ -23,7 +23,7 @@ public open class OnInformational(
 
     public open fun fmt(f: StringBuilder): Result<Unit, Error> =
         run {
-            debugTupleNew(f, "OnInformational").finish()
+            DebugTuple(f, "OnInformational").finish()
             Result.Ok<Unit, Error>(Unit)
         }
 

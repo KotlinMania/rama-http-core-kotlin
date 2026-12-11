@@ -9,7 +9,6 @@ import io.github.kotlinmania.ramacore.futures.stream.FusedStream
 import io.github.kotlinmania.ramacore.stream.Stream
 import io.github.kotlinmania.ramahttpcore.body.length.DecodedLength
 import io.github.kotlinmania.ramahttpcore.client.dispatch.Receiver
-import io.github.kotlinmania.ramahttpcore.common.watch.CLOSED
 import io.github.kotlinmania.ramahttpcore.common.watch.Closed
 import io.github.kotlinmania.ramahttpcore.error.Error
 import io.github.kotlinmania.ramahttpcore.h2.share.RecvStream
@@ -20,7 +19,7 @@ import io.github.kotlinmania.ramahttptypes.body.SizeHint
 import io.github.kotlinmania.ramahttptypes.body.StreamingBody
 import io.github.kotlinmania.ramahttptypes.proto.h2.frame.Reason
 import io.github.kotlinmania.rustlang.core.clone.clone
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugTupleNew
+import io.github.kotlinmania.rustlang.core.fmt.DebugTuple
 import io.github.kotlinmania.rustlang.core.pin.Pin
 import io.github.kotlinmania.rustlang.core.result.Result
 import io.github.kotlinmania.rustlang.core.slice.len
@@ -47,7 +46,7 @@ public open class Incoming(
 ) : StreamingBody {
     public open fun pollFrame(cx: Context): Poll<Result<Frame<Bytes>, Error>?> {
         return when (val matchVal = this.kind) {
-            Kind.Empty -> Poll.Ready(null)
+            else -> Poll.Ready(null)
             is Kind.Chan -> {
                 var len = matchVal.contentLength
                 var dataRx = matchVal.dataRx
@@ -124,7 +123,7 @@ public open class Incoming(
 
     public open fun isEndStream(): Boolean =
         when (val matchVal = this.kind) {
-            Kind.Empty -> true
+            else -> true
             is Kind.Chan -> {
                 val contentLength = matchVal.contentLength
                 contentLength == DecodedLength.ZERO
@@ -147,7 +146,7 @@ public open class Incoming(
                 }
             }
         return when (val matchVal = this.kind) {
-            Kind.Empty -> SizeHint.withExact(0)
+            else -> SizeHint.withExact(0)
             is Kind.Chan -> {
                 val contentLength = matchVal.contentLength
                 optLen(contentLength)
@@ -166,9 +165,9 @@ public open class Incoming(
         open class Empty {
             override fun toString(): String = "Empty()"
         }
-        val builder = debugTupleNew(f, "Body")
+        val builder = DebugTuple(f, "Body")
         when (this.kind) {
-            Kind.Empty -> builder.field(Empty())
+            else -> builder.field(Empty())
             else -> builder.field(Streaming())
         }
         return run {
@@ -308,7 +307,7 @@ public open class Sender internal constructor(
         when (val matchVal = this.wantRx.load(cx)) {
             WANT_READY -> Poll.Ready(Result.Ok<Unit, Any?>(Unit))
             WANT_PENDING -> Poll.Pending
-            CLOSED -> Poll.Ready(Result.Err(Error.newClosed()))
+            else -> Poll.Ready(Result.Err(Error.newClosed()))
             else -> {
                 val unexpected = matchVal
                 error("want_rx value: $unexpected")
@@ -358,9 +357,9 @@ public open class Sender internal constructor(
         open class Closed {
             override fun toString(): String = "Closed()"
         }
-        val builder = debugTupleNew(f, "Sender")
+        val builder = DebugTuple(f, "Sender")
         when (this.wantRx.peek()) {
-            CLOSED -> builder.field(Closed())
+            else -> builder.field(Closed())
             else -> builder.field(Open())
         }
         return run {

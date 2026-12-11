@@ -19,8 +19,8 @@ import io.github.kotlinmania.ramahttpcore.proto.h2.client.new
 import io.github.kotlinmania.ramahttptypes.Request
 import io.github.kotlinmania.ramahttptypes.Response
 import io.github.kotlinmania.ramautils.macros.generateSetAndWith
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.fmt.Error
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
 import io.github.kotlinmania.rustlang.core.pin.Pin
 import io.github.kotlinmania.rustlang.core.result.Result
 import io.github.kotlinmania.rustlang.core.task.poll.Poll
@@ -77,7 +77,7 @@ public open class SendRequest<B> internal constructor(
 
     public open fun fmt(f: StringBuilder): Result<Unit, Error> =
         run {
-            debugStructNew(f, "SendRequest").finish()
+            DebugStruct(f, "SendRequest").finish()
             Result.Ok<Unit, Error>(Unit)
         }
 
@@ -143,7 +143,7 @@ public open class Connection<T, B> internal constructor(
 
     public open fun fmt(f: StringBuilder): Result<Unit, Error> =
         run {
-            debugStructNew(f, "Connection").finish()
+            DebugStruct(f, "Connection").finish()
             Result.Ok<Unit, Error>(Unit)
         }
 

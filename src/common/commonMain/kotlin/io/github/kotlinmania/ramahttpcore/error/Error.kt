@@ -8,7 +8,7 @@ import io.github.kotlinmania.ramahttptypes.proto.h2.frame.Reason
 import io.github.kotlinmania.ramahttptypes.status.InvalidStatusCode
 import io.github.kotlinmania.ramahttptypes.uri.InvalidUri
 import io.github.kotlinmania.ramahttptypes.uri.InvalidUriParts
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugTupleNew
+import io.github.kotlinmania.rustlang.core.fmt.DebugTuple
 import io.github.kotlinmania.rustlang.core.mem.ReprKind
 import io.github.kotlinmania.rustlang.core.mem.StructLayout
 import io.github.kotlinmania.rustlang.core.mem.StructTypeLayout
@@ -256,7 +256,7 @@ public open class Error(
         }
 
     public open fun fmt(f: StringBuilder): io.github.kotlinmania.rustlang.core.result.Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> {
-        val f1 = debugTupleNew(f, "rama_http_core::Error")
+        val f1 = DebugTuple(f, "rama_http_core::Error")
         f1.field(this.inner.kind)
         when (val matchVal = this.inner.cause) {
             null -> {}

@@ -39,8 +39,8 @@ import io.github.kotlinmania.rustlang.alloc.alloc.Global
 import io.github.kotlinmania.rustlang.alloc.boxed.pin
 import io.github.kotlinmania.rustlang.alloc.vec.Vec
 import io.github.kotlinmania.rustlang.core.clone.clone
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugTupleNew
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
+import io.github.kotlinmania.rustlang.core.fmt.DebugTuple
 import io.github.kotlinmania.rustlang.core.fmt.fmt
 import io.github.kotlinmania.rustlang.core.marker.PhantomData
 import io.github.kotlinmania.rustlang.core.mem.kmCompareValues
@@ -866,7 +866,7 @@ public fun <Incoming, Outgoing, I, B, T> Conn<I, B, T>.onUpgrade(logTVal: String
 
 public fun <I, B : Buf, T> Conn<I, B, T>.fmt(f: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> =
     run {
-        debugStructNew(f, "Conn")
+        DebugStruct(f, "Conn")
             .field("state", this.state)
             .field("io", this.io)
             .finish()
@@ -939,7 +939,7 @@ public open class State internal constructor(
         internal set
 
     public open fun fmt(f: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> {
-        val builder = debugStructNew(f, "State")
+        val builder = DebugStruct(f, "State")
         builder.field("reading", this.reading).field("writing", this.writing).field("keep_alive", this.keepAlive)
         // Only show error field if it's interesting...
         when (val matchVal = this.error) {
@@ -1154,7 +1154,7 @@ public sealed class Writing {
             is Writing.Body -> {
                 val (enc) = this
                 run {
-                    debugTupleNew(f, "Body").field(enc).finish()
+                    DebugTuple(f, "Body").field(enc).finish()
                     Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
                 }
             }

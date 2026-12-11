@@ -7,7 +7,6 @@ import io.github.kotlinmania.ramahttpcore.h2.codec.error.UserError
 import io.github.kotlinmania.ramahttpcore.h2.proto.error.Initiator
 import io.github.kotlinmania.ramahttptypes.proto.h2.frame.Reason
 import io.github.kotlinmania.ramahttptypes.proto.h2.frame.StreamId
-import io.github.kotlinmania.rustlang.alloc.io.error.new
 import io.github.kotlinmania.rustlang.core.fmt.fmt
 import io.github.kotlinmania.rustlang.core.result.Result
 
@@ -228,7 +227,7 @@ public open class Error(
                 }
                 is io.github.kotlinmania.ramahttpcore.h2.proto.error.Error.Io -> {
                     val (kind, inner) = src
-                    Kind.Io(inner.mapOrElse({ kind.into() }, { inner1 -> kind.new(inner1) }))
+                    Kind.Io((inner?.let({ inner1 -> io.github.kotlinmania.rustlang.core.io.error.Error.new(kind, inner1) }) ?: kind.into()))
                 }
                 is io.github.kotlinmania.ramahttpcore.h2.proto.error.Error.User -> {
                     val (err) = src
