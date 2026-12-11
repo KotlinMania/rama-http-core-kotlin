@@ -1,5 +1,5 @@
 // port-lint: tests trace.rs
-package io.github.kotlinmania.h2support.trace
+package io.github.kotlinmania.h2support.h2support.src.trace
 
 import io.github.kotlinmania.ramacore.telemetry.tracing.dispatcher.DefaultGuard
 import io.github.kotlinmania.rustlang.std.io.stdout

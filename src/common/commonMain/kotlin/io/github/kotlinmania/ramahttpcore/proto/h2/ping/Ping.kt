@@ -219,12 +219,9 @@ public open class Ponger internal constructor(
                         val matchVal4 = this.keepAlive
                         if (matchVal4 != null) {
                             var ka2 = matchVal4
-                            if (run {
-                                val matchVal5 = ka2.maybeTimeout(cx)
-                                when {
-                                    matchVal5 is Result.Err && matchVal5.errValue() is KeepAliveTimedOut -> true
-                                    else -> false
-                                }
+                            if (when (ka2.maybeTimeout(cx)) {
+                                is Result.Err -> true
+                                else -> false
                             }) {
                                 this.keepAlive = null
                                 (locked).deref().isKeepAliveTimedOut = true

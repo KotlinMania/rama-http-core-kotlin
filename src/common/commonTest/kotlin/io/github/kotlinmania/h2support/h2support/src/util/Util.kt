@@ -1,8 +1,8 @@
 // port-lint: tests util.rs
-package io.github.kotlinmania.h2support.util
+package io.github.kotlinmania.h2support.h2support.src.util
 
 import io.github.kotlinmania.h2support.H2
-import io.github.kotlinmania.h2support.frames.data
+import io.github.kotlinmania.h2support.h2support.src.frames.data
 import io.github.kotlinmania.ramacore.bytes.BufMut
 import io.github.kotlinmania.ramacore.bytes.Bytes
 import io.github.kotlinmania.ramacore.futures.Ready

@@ -1,6 +1,8 @@
-package io.github.kotlinmania.h2fuzz.main
+package io.github.kotlinmania.h2fuzz.h2fuzz.src.main
 
 import io.github.kotlinmania.h2fuzz.H2
+import io.github.kotlinmania.h2fuzz.h2support.src.frames.method
+import io.github.kotlinmania.h2fuzz.h2support.src.futureext.poll
 import io.github.kotlinmania.honggfuzz.fuzz
 import io.github.kotlinmania.ramacore.ServiceInput
 import io.github.kotlinmania.ramacore.futures.Future
@@ -24,8 +26,9 @@ import io.github.kotlinmania.tokio.io.AsyncRead
 import io.github.kotlinmania.tokio.io.AsyncWrite
 import io.github.kotlinmania.tokio.io.ReadBuf
 import io.github.kotlinmania.tokio.runtime.Runtime
-import io.github.kotlinmania.tracingsubscriber.filter.env.EnvFilter
-import io.github.kotlinmania.tracingsubscriber.fmt.layer
+import io.github.kotlinmania.tracingsubscriber.EnvFilter
+import io.github.kotlinmania.tracingsubscriber.fmt
+import io.github.kotlinmania.tracingsubscriber.fmt.Layer
 import io.github.kotlinmania.tracingsubscriber.layer.SubscriberExt
 import io.github.kotlinmania.tracingsubscriber.registry
 import io.github.kotlinmania.tracingsubscriber.util.SubscriberInitExt
@@ -146,7 +149,7 @@ internal fun run(script: List<UByte>): Result<Unit, H2.Error> {
 
 public fun main() {
     registry()
-        .with(layer())
+        .with(Layer())
         .with(EnvFilter.builder().withDefaultDirective(LevelFilter.TRACE.into()).fromEnvLossy())
         .init()
     val rt = Runtime.new().unwrap()

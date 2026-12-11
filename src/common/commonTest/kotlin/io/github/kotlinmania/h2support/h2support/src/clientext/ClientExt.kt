@@ -1,5 +1,5 @@
 // port-lint: tests client_ext.rs
-package io.github.kotlinmania.h2support.clientext
+package io.github.kotlinmania.h2support.h2support.src.clientext
 
 import io.github.kotlinmania.h2support.h2.client.ResponseFuture
 import io.github.kotlinmania.h2support.h2.client.SendRequest

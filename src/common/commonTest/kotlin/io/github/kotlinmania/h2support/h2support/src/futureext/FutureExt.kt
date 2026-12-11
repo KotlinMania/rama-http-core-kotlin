@@ -1,5 +1,5 @@
 // port-lint: tests future_ext.rs
-package io.github.kotlinmania.h2support.futureext
+package io.github.kotlinmania.h2support.h2support.src.futureext
 
 import io.github.kotlinmania.ramacore.futures.TryFuture
 import io.github.kotlinmania.ramacore.futures.future.Join

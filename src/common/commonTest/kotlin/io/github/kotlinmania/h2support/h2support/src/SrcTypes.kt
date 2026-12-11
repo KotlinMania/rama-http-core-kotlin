@@ -1,4 +1,4 @@
-package io.github.kotlinmania.h2support
+package io.github.kotlinmania.h2support.h2support.src
 
 import io.github.kotlinmania.ramacore.bytes.Bytes
 

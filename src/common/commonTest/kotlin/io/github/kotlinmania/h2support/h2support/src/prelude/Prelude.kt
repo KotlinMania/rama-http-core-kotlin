@@ -1,10 +1,10 @@
 // port-lint: tests prelude.rs
-package io.github.kotlinmania.h2support.prelude
+package io.github.kotlinmania.h2support.h2support.src.prelude
 
-import io.github.kotlinmania.h2support.Connection
-import io.github.kotlinmania.h2support.frames.SETTINGS
-import io.github.kotlinmania.h2support.frames.SETTINGS_ACK
-import io.github.kotlinmania.h2support.futureext.select
+import io.github.kotlinmania.h2support.h2.client
+import io.github.kotlinmania.h2support.h2support.src.frames.SETTINGS
+import io.github.kotlinmania.h2support.h2support.src.frames.SETTINGS_ACK
+import io.github.kotlinmania.h2support.h2support.src.futureext.select
 import io.github.kotlinmania.ramacore.ExtensionsMut
 import io.github.kotlinmania.ramacore.bytes.Buf
 import io.github.kotlinmania.ramacore.futures.Future
@@ -41,7 +41,7 @@ public interface ClientExt {
     public fun <Output, F : Future<Output>> run(f: F): Pin<Future<Output>>
 }
 
-public fun <Output, T, B, F : Future<Output>> Connection<T, B>.run(f: F): Pin<Future<Output>> where T : AsyncRead, T : AsyncWrite, T : ExtensionsMut, B : Buf {
+public fun <Output, T, B, F : Future<Output>> client.Connection<T, B>.run(f: F): Pin<Future<Output>> where T : AsyncRead, T : AsyncWrite, T : ExtensionsMut, B : Buf {
     val res = Future.select(this, f)
     return Box.pin(when {
         res is Left && res.value.first is Result.Ok -> {

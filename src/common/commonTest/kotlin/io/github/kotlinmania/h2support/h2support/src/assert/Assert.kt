@@ -1,5 +1,5 @@
 // port-lint: tests assert.rs
-package io.github.kotlinmania.h2support.assert
+package io.github.kotlinmania.h2support.h2support.src.assert
 
 import io.github.kotlinmania.h2support.h2.frame.Frame
 import io.github.kotlinmania.rustlang.core.slice.len

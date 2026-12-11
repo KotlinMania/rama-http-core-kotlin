@@ -1,5 +1,5 @@
 // port-lint: tests raw.rs
-package io.github.kotlinmania.h2support.raw
+package io.github.kotlinmania.h2support.h2support.src.raw
 
 import io.github.kotlinmania.rustlang.alloc.alloc.Global
 import io.github.kotlinmania.rustlang.alloc.vec.Vec

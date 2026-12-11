@@ -1,18 +1,17 @@
 // port-lint: tests mock.rs
 @file:OptIn(ExperimentalUnsignedTypes::class)
 
-package io.github.kotlinmania.h2support.mock
+package io.github.kotlinmania.h2support.h2support.src.mock
 
-import io.github.kotlinmania.h2support.Codec
-import io.github.kotlinmania.h2support.SendFrame
-import io.github.kotlinmania.h2support.Settings
-import io.github.kotlinmania.h2support.assert.assertFrameEq
-import io.github.kotlinmania.h2support.frames.ping
-import io.github.kotlinmania.h2support.frames.pong
 import io.github.kotlinmania.h2support.h2.SendError
 import io.github.kotlinmania.h2support.h2.frame
 import io.github.kotlinmania.h2support.h2.frame.Frame
 import io.github.kotlinmania.h2support.h2.proto.Error
+import io.github.kotlinmania.h2support.h2support.src.Codec
+import io.github.kotlinmania.h2support.h2support.src.SendFrame
+import io.github.kotlinmania.h2support.h2support.src.assert.assertFrameEq
+import io.github.kotlinmania.h2support.h2support.src.frames.ping
+import io.github.kotlinmania.h2support.h2support.src.frames.pong
 import io.github.kotlinmania.parkinglot.Mutex
 import io.github.kotlinmania.ramacore.Extensions
 import io.github.kotlinmania.ramacore.ExtensionsMut
@@ -233,12 +232,12 @@ public open class Handle internal constructor(
     /**
      * Perform the H2 handshake
      */
-    public open fun assertClientHandshake(): Settings = this.assertClientHandshakeWithSettings(Settings.default())
+    public open fun assertClientHandshake(): frame.Settings = this.assertClientHandshakeWithSettings(frame.Settings.default())
 
     /**
      * Perform the H2 handshake
      */
-    public open fun assertClientHandshakeWithSettings(settings: Settings): Settings {
+    public open fun assertClientHandshakeWithSettings(settings: frame.Settings): frame.Settings {
         val settings1 = settings
         // Send a settings frame
         this.send(settings1.into()).unwrap()
@@ -254,7 +253,7 @@ public open class Handle internal constructor(
                         is Frame.Settings -> {
                             val (settings2) = matchVal1
                             // Send the ACK
-                            val ack = Settings.ack()
+                            val ack = frame.Settings.ack()
                             // Note: Don't unwrap?
                             this.send(ack.into()).unwrap()
                             settings2
@@ -285,12 +284,12 @@ public open class Handle internal constructor(
     /**
      * Perform the H2 handshake
      */
-    public open fun assertServerHandshake(): Settings = this.assertServerHandshakeWithSettings(Settings.default())
+    public open fun assertServerHandshake(): frame.Settings = this.assertServerHandshakeWithSettings(frame.Settings.default())
 
     /**
      * Perform the H2 handshake
      */
-    public open fun assertServerHandshakeWithSettings(settings: Settings): Settings {
+    public open fun assertServerHandshakeWithSettings(settings: frame.Settings): frame.Settings {
         this.writePreface()
         val settings1 = settings
         this.send(settings1.into()).unwrap()
@@ -306,7 +305,7 @@ public open class Handle internal constructor(
             }
         }
         // Send the ACK
-        val ack = Settings.ack()
+        val ack = frame.Settings.ack()
         // Note: Don't unwrap?
         this.send(ack.into()).unwrap()
         val frame1 = this.next()
