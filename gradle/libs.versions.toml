@@ -13,6 +13,12 @@ kotlinxBenchmark = "0.5.0"
 androidxTestRunner = "1.7.0"
 
 rustLang = "0.3.5"
+httparse = "0.1.1"
+indexmap = "0.1.6"
+ramaCore = "0.2.0"
+ramaHttp = "0.2.0"
+tokio = "0.1.2"
+tokioTest = "0.1.2-generated-tests-20261104"
 
 [plugins]
 android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "androidKmp" }
@@ -35,11 +41,23 @@ kotlinx-benchmark-runtime = { module = "org.jetbrains.kotlinx:kotlinx-benchmark-
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidxTestRunner" }
 
 rust-lang-kotlin = { module = "io.github.kotlinmania:rust-lang-kotlin", version.ref = "rustLang" }
+httparse-kotlin = { module = "io.github.kotlinmania:httparse-kotlin", version.ref = "httparse" }
+indexmap-kotlin = { module = "io.github.kotlinmania:indexmap-kotlin", version.ref = "indexmap" }
+rama-core-kotlin = { module = "io.github.kotlinmania:rama-core-kotlin", version.ref = "ramaCore" }
+rama-http-kotlin = { module = "io.github.kotlinmania:rama-http-kotlin", version.ref = "ramaHttp" }
+tokio-kotlin = { module = "io.github.kotlinmania:tokio-kotlin", version.ref = "tokio" }
+tokio-test-kotlin = { module = "io.github.kotlinmania:tokio-test-kotlin", version.ref = "tokioTest" }
 
 [bundles]
 rama-http-core-commonMain = [
   "kotlinx-coroutines-core",
   "collections-immutable",
+  "httparse-kotlin",
+  "indexmap-kotlin",
+  "rama-core-kotlin",
+  "rama-http-kotlin",
+  "rust-lang-kotlin",
+  "tokio-kotlin",
 ]
 rust-lang-commonMain = [
   "rust-lang-kotlin",
